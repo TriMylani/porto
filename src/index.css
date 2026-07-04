@@ -1,0 +1,81 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans antialiased bg-slate-50 text-slate-900 transition-colors duration-300;
+  }
+
+  body.dark {
+    @apply bg-dark-950 text-slate-100;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-slate-100 dark:bg-dark-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-blue-300 dark:bg-blue-900/50 rounded-full hover:bg-blue-400 dark:hover:bg-blue-800 transition-colors;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism card styles */
+  .glass-card {
+    @apply bg-white/70 dark:bg-dark-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/40 shadow-xl shadow-slate-100/50 dark:shadow-none;
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10 hover:border-blue-400/50 dark:hover:border-blue-500/30;
+  }
+
+  /* Navbar glassmorphism */
+  .glass-nav {
+    @apply bg-white/80 dark:bg-dark-950/70 backdrop-blur-md border-b border-slate-200/40 dark:border-slate-800/40;
+  }
+
+  /* Ambient Glow Background elements */
+  .glow-blue {
+    @apply absolute w-[300px] h-[300px] rounded-full bg-blue-400/20 dark:bg-blue-500/10 blur-[100px] pointer-events-none;
+  }
+
+  .glow-cyan {
+    @apply absolute w-[250px] h-[250px] rounded-full bg-cyan-400/20 dark:bg-cyan-500/10 blur-[80px] pointer-events-none;
+  }
+  
+  .glow-indigo {
+    @apply absolute w-[350px] h-[350px] rounded-full bg-indigo-400/20 dark:bg-indigo-500/10 blur-[120px] pointer-events-none;
+  }
+
+  /* Text Gradient helper */
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 dark:from-blue-400 dark:via-cyan-300 dark:to-indigo-400;
+  }
+
+  .bg-gradient-blue-mesh {
+    @apply bg-gradient-to-br from-blue-50/50 via-slate-50 to-indigo-50/30 dark:from-dark-950 dark:via-dark-900 dark:to-blue-950/20;
+  }
+
+  /* Animated background mesh */
+  .animated-gradient-mesh {
+    background: linear-gradient(-45deg, #f8fafc, #eff6ff, #e0f2fe, #f1f5f9);
+    background-size: 400% 400%;
+    animation: gradient-bg 15s ease infinite;
+  }
+
+  .dark .animated-gradient-mesh {
+    background: linear-gradient(-45deg, #0b0f19, #0f172a, #1e1b4b, #0c4a6e);
+    background-size: 400% 400%;
+    animation: gradient-bg 15s ease infinite;
+  }
+}
